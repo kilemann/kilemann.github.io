@@ -1,18 +1,19 @@
-# Kilemannens apper v1.9.2
+# Kilemannens apper v1.9.3
 Samleside for appene mine: https://kilemann.github.io/
 
 Hvert kort viser appens versjon. Den hentes fra `package.json` i hver app, så tallet er det som faktisk ligger ute.
 
 ## Legge til en app
-Kopier en blokk i `APPS` i `index.html`. Appen må ha `package.json` med `version` for at versjonen skal vises.
+Kopier en blokk i `APPS` i `index.html`. Appen må ha `package.json` med `version` for at versjonen skal vises. Ligger `package.json` et annet sted enn `url`, sett `pkg` til mappa den ligger i.
 
 ## Tester
 ```
 npm test
 ```
-Krever Node 22 eller nyere. Ingen avhengigheter. Ved ny versjon: skriv testen først, sett `version` i `package.json`, og oppdater kommentaren og bunnteksten i `index.html`.
+Krever Node 22 eller nyere. Ingen avhengigheter. Ved ny versjon: sett `version` i `package.json`, og oppdater kommentaren og bunnteksten i `index.html`.
 
 ## Versjoner
+- 1.9.3 – Lommespiller-kortet går rett til spilleren, så den kan installeres som app derfra. Versjonen hentes fortsatt fra appens rotmappe (nytt valgfritt felt `pkg`).
 - 1.9.2 – Ny tekst for Stedsnuser (globus og pin).
 - 1.9.1 – Globetrotter har fått nytt navn: Stedsnuser.
 - 1.9.0 – Globetrotter lagt til.

@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Kilemannens apper v1.9.2
+/* Kilemannens apper v1.9.3
+   1.9.3  Lommespiller-kortet går rett til spilleren (forsiden kunne bare bli en snarvei, ikke en app)
    1.9.2  Ny tekst for Stedsnuser (globus og pin)
    1.9.1  Globetrotter har fått nytt navn: Stedsnuser (adressen er den samme)
    1.9.0  La til Globetrotter med globus-ikon
@@ -90,7 +91,7 @@ footer{color:var(--muted);font:500 .8rem var(--mono)}
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>Ingen apper passer søket.</p>
 
-  <footer>Samleside v1.9.2</footer>
+  <footer>Samleside v1.9.3</footer>
 </main>
 
 <script>
@@ -116,7 +117,8 @@ const APPS = [
   {
     name: "Lommespiller",
     text: "Musikken din i lomma. Shuffle fra en mappe, styres med headset, ingen reklame og ingen nett.",
-    url:  "/Runlikehell.io/",
+    url:  "/Runlikehell.io/app/",          // rett til spilleren, så den kan installeres som app derfra
+    pkg:  "/Runlikehell.io/",              // package.json (versjonen) ligger i rotmappa
     icon: "kassett"
   },
   {
@@ -269,7 +271,7 @@ function lesVersjon(d){
 async function hentVersjon(app){
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
   try{
-    const r = await fetch(app.url + "package.json", { cache: "no-cache", signal: ctl.signal });
+    const r = await fetch((app.pkg || app.url) + "package.json", { cache: "no-cache", signal: ctl.signal });
     if (!r.ok) return;
     const v = lesVersjon(await r.json());
     if (v) versions[app.url] = v;

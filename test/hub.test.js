@@ -16,7 +16,7 @@ test('Starter med alle ti appene som kort, og telleren stemmer', () => {
 
 test('Hvert kort lenker relativt til appen, så det følger med hvis brukernavnet endres', () => {
   const l = load({ fetch: makeFetch({}) });
-  for (const a of l.api.APPS) { assert.match(a.url, /^\/[\w.-]+\/$/, a.name); assert.ok(l.env.el('grid').innerHTML.includes(`href="${a.url}"`)); assert.ok(l.api.ICONS[a.icon], `${a.name}: ukjent ikon`); }
+  for (const a of l.api.APPS) { assert.match(a.url, /^\/[\w.-]+\/([\w.-]+\/)?$/, a.name); if (a.pkg) assert.match(a.pkg, /^\/[\w.-]+\/$/, a.name); assert.ok(l.env.el('grid').innerHTML.includes(`href="${a.url}"`)); assert.ok(l.api.ICONS[a.icon], `${a.name}: ukjent ikon`); }
 });
 
 test('Søk: ignorerer store/små bokstaver og aksenter, og søker i navn og tekst', () => {
@@ -254,4 +254,11 @@ test('Stedsnuser-kortet viser versjonen fra appen', async () => {
   søk(l, 'stedsnuser');
   assert.equal(kort(l), 1);
   assert.ok(l.env.el('grid').innerHTML.includes('>v2.0.0<'));
+});
+
+test('Lommespiller-kortet går rett til spilleren, og viser likevel versjonen fra rotmappa (1.9.3)', async () => {
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(html, /url:\s+"\/Runlikehell\.io\/app\/"/);
+  assert.match(html, /pkg:\s+"\/Runlikehell\.io\/"/);
+  assert.match(html, /fetch\(\(app\.pkg \|\| app\.url\) \+ "package\.json"/);
 });
