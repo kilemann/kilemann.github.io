@@ -1,4 +1,4 @@
-# Kilemannens apper v1.9.4
+# Kilemannens apper v1.10.0
 Samleside for appene mine: https://kilemann.github.io/
 
 Hvert kort viser appens versjon. Den hentes fra `package.json` i hver app, så tallet er det som faktisk ligger ute.
@@ -13,6 +13,7 @@ npm test
 Krever Node 22 eller nyere. Ingen avhengigheter. Ved ny versjon: sett `version` i `package.json`, og oppdater kommentaren og bunnteksten i `index.html`.
 
 ## Versjoner
+- 1.10.0 – Fridagsjakt lagt til.
 - 1.9.4 – Ny tekst for Kronekikk (fond og Sport Outlet).
 - 1.9.3 – Lommespiller-kortet går rett til spilleren, så den kan installeres som app derfra. Versjonen hentes fortsatt fra appens rotmappe (nytt valgfritt felt `pkg`).
 - 1.9.2 – Ny tekst for Stedsnuser (globus og pin).

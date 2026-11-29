@@ -7,11 +7,11 @@ const kort = l => (l.env.el('grid').innerHTML.match(/<a class="card"/g) || []).l
 const søk = (l, tekst) => { l.env.el('q').value = tekst; l.env.el('q').dispatch('input'); };
 
 /* ---------- grunnfunksjoner (finnes fra før) ---------- */
-test('Starter med alle ti appene som kort, og telleren stemmer', () => {
+test('Starter med alle elleve appene som kort, og telleren stemmer', () => {
   const l = load({ fetch: makeFetch({}) });
-  assert.equal(kort(l), 10);
-  assert.equal(l.env.el('count').textContent, '(10)');
-  for (const n of ['Himmelur', 'Størrelsen teller', 'Lommespiller', 'Kronekikk', 'Solblikk', 'Prutt-O-Teket', 'Vinyl Vault', 'Middags panikk™', 'Snuttefanger', 'Stedsnuser']) assert.match(l.env.el('grid').innerHTML, new RegExp('<h2>' + n + '</h2>'));
+  assert.equal(kort(l), 11);
+  assert.equal(l.env.el('count').textContent, '(11)');
+  for (const n of ['Himmelur', 'Størrelsen teller', 'Lommespiller', 'Kronekikk', 'Solblikk', 'Prutt-O-Teket', 'Vinyl Vault', 'Middags panikk™', 'Snuttefanger', 'Stedsnuser', 'Fridagsjakt']) assert.match(l.env.el('grid').innerHTML, new RegExp('<h2>' + n + '</h2>'));
 });
 
 test('Hvert kort lenker relativt til appen, så det følger med hvis brukernavnet endres', () => {
@@ -24,7 +24,7 @@ test('Søk: ignorerer store/små bokstaver og aksenter, og søker i navn og teks
   søk(l, 'HIMMEL'); assert.equal(kort(l), 1); assert.equal(l.env.el('count').textContent, '(1)');
   søk(l, 'valutakurser'); assert.equal(kort(l), 1);
   søk(l, 'musikk'); assert.match(l.env.el('grid').innerHTML, /Lommespiller/);
-  søk(l, ''); assert.equal(kort(l), 10);
+  søk(l, ''); assert.equal(kort(l), 11);
 });
 
 test('Søk uten treff viser «ingen apper»-teksten, og skjuler den igjen', () => {
@@ -51,7 +51,7 @@ test('Versjon vises i hvert kort når den er hentet, med tilgjengelig tekst', as
   const l = load({ fetch: makeFetch(ALLE) });
   await run(l.env);
   const h = l.env.el('grid').innerHTML;
-  assert.equal((h.match(/class="ver"/g) || []).length, 10);
+  assert.equal((h.match(/class="ver"/g) || []).length, 11);
   for (const v of ['v1.7.0', 'v1.6.0', 'v1.5.0', 'v0.1.1', 'v2.0.0']) assert.ok(h.includes('>' + v + '<'), v);
   assert.match(h, /aria-label="Versjon 1\.7\.0"/);
 });
@@ -66,19 +66,20 @@ test('Versjonen hører til riktig app', async () => {
   assert.equal(v('Solblikk'), 'v0.1.1');
   assert.equal(v('Prutt-O-Teket'), 'v2.0.0');
   assert.equal(v('Vinyl Vault'), 'v1.0.0');
+  assert.equal(v('Fridagsjakt'), 'v1.0.0');
 });
 
 test('Henter package.json fra selve appens adresse (versjonen som faktisk ligger ute), uten gammel mellomlagring', async () => {
   const log = [];
   const l = load({ fetch: makeFetch(ALLE, log) });
   await run(l.env);
-  assert.deepEqual(log.map(x => x.url).sort(), ['/Globetrotter.io/package.json', '/Middagspanikk.io/package.json', '/Prutto.io/package.json', '/Runlikehell.io/package.json', '/Snuttefanger.io/package.json', '/Vinyl-Vault.io/package.json', '/himmelur.io/package.json', '/kronesjekk.io/package.json', '/solblikk.io/package.json', '/strteller.io/package.json']);
+  assert.deepEqual(log.map(x => x.url).sort(), ['/Fridagsjakt.io/package.json', '/Globetrotter.io/package.json', '/Middagspanikk.io/package.json', '/Prutto.io/package.json', '/Runlikehell.io/package.json', '/Snuttefanger.io/package.json', '/Vinyl-Vault.io/package.json', '/himmelur.io/package.json', '/kronesjekk.io/package.json', '/solblikk.io/package.json', '/strteller.io/package.json']);
   assert.ok(log.every(x => x.init && x.init.cache === 'no-cache'));
 });
 
 test('Kortene vises med en gang, uten å vente på nettet', () => {
   const l = load({ fetch: () => new Promise(() => {}) });   // svarer aldri
-  assert.equal(kort(l), 10);
+  assert.equal(kort(l), 11);
   assert.ok(!l.env.el('grid').innerHTML.includes('class="ver"'));
 });
 
@@ -87,8 +88,8 @@ test('Feil på én app (404, nettfeil, ødelagt svar, ugyldig versjon) skjuler b
     const l = load({ fetch: makeFetch({ ...ALLE, 'strteller.io': feil }) });
     await run(l.env);
     const h = l.env.el('grid').innerHTML;
-    assert.equal((h.match(/class="ver"/g) || []).length, 9, JSON.stringify(feil));
-    assert.equal(kort(l), 10);
+    assert.equal((h.match(/class="ver"/g) || []).length, 10, JSON.stringify(feil));
+    assert.equal(kort(l), 11);
     assert.ok(!h.includes('<script>'));
   }
 });
@@ -96,7 +97,7 @@ test('Feil på én app (404, nettfeil, ødelagt svar, ugyldig versjon) skjuler b
 test('Uten nett i det hele tatt virker siden som før', async () => {
   const l = load({ fetch: makeFetch({ x: new TypeError('offline') }) });
   await run(l.env);
-  assert.equal(kort(l), 10);
+  assert.equal(kort(l), 11);
   assert.ok(!l.env.el('grid').innerHTML.includes('class="ver"'));
 });
 
@@ -104,8 +105,8 @@ test('Tidsavbrudd: hengende forespørsel avbrytes etter 8 sekunder', async () =>
   let avbrutt = 0;
   const l = load({ fetch: (url, init) => new Promise((_, rej) => init.signal.addEventListener('abort', () => { avbrutt++; rej(Object.assign(new Error('avbrutt'), { name: 'AbortError' })); })) });
   await run(l.env, 7999); assert.equal(avbrutt, 0);
-  await run(l.env, 2); assert.equal(avbrutt, 10);
-  assert.equal(kort(l), 10);
+  await run(l.env, 2); assert.equal(avbrutt, 11);
+  assert.equal(kort(l), 11);
 });
 
 test('Søk etter at versjonene er hentet beholder versjonene i kortene som er igjen', async () => {
@@ -115,7 +116,7 @@ test('Søk etter at versjonene er hentet beholder versjonene i kortene som er ig
   assert.equal(kort(l), 1);
   assert.ok(l.env.el('grid').innerHTML.includes('>v1.7.0<'));
   søk(l, '');
-  assert.equal((l.env.el('grid').innerHTML.match(/class="ver"/g) || []).length, 10);
+  assert.equal((l.env.el('grid').innerHTML.match(/class="ver"/g) || []).length, 11);
 });
 
 test('Versjoner som kommer inn mens du søker, tegnes inn uten å endre søket', async () => {
@@ -133,7 +134,7 @@ test('Versjonsvisningen gir ikke feil for ukjent app lagt til senere', async () 
   const l = load({ fetch: makeFetch(ALLE) });
   l.api.APPS.push({ name: 'Ny', text: 'x', url: '/ny.io/', icon: 'stjerne' });
   await l.api.loadVersions(); l.api.render();
-  assert.equal(kort(l), 11);
+  assert.equal(kort(l), 12);
 });
 
 /* ---------- 1.4.0: Solblikk ---------- */
@@ -261,4 +262,17 @@ test('Lommespiller-kortet går rett til spilleren, og viser likevel versjonen fr
   assert.match(html, /url:\s+"\/Runlikehell\.io\/app\/"/);
   assert.match(html, /pkg:\s+"\/Runlikehell\.io\/"/);
   assert.match(html, /fetch\(\(app\.pkg \|\| app\.url\) \+ "package\.json"/);
+});
+
+/* ---------- 1.10.0: Fridagsjakt ---------- */
+test('Fridagsjakt har eget kort med kalender-ikon, lenker til /Fridagsjakt.io/ og viser versjonen', async () => {
+  const l = load({ fetch: makeFetch(ALLE) });
+  const a = l.api.APPS.find(x => x.name === 'Fridagsjakt');
+  assert.ok(a); assert.equal(a.url, '/Fridagsjakt.io/'); assert.equal(a.icon, 'kalender');
+  assert.match(l.api.ICONS.kalender, /^<svg viewBox="0 0 32 32"/);
+  await run(l.env);
+  søk(l, 'fridag');
+  assert.equal(kort(l), 1);
+  assert.ok(l.env.el('grid').innerHTML.includes('href="/Fridagsjakt.io/"'));
+  assert.ok(l.env.el('grid').innerHTML.includes('>v1.0.0<'));
 });

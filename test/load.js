@@ -40,5 +40,6 @@ const ALLE = {
   'Middagspanikk.io': { json: { version: '1.0.0' } },
   'Snuttefanger.io': { json: { version: '0.2.0' } },
   'Globetrotter.io': { json: { version: '2.0.0' } },
+  'Fridagsjakt.io': { json: { version: '1.0.0' } },
 };
 module.exports = { load, makeFetch, run, flush, plain, ALLE, ROOT, HTML };
