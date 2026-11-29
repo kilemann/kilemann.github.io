@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Kilemannens apper v1.10.1
+/* Kilemannens apper v1.11.0
+   1.11.0  La til Utgifter med regninger-ikon
    1.10.1  Ny tekst for Fridagsjakt (Feriesmart, tiårsoversikt og temaer)
    1.10.0  La til Fridagsjakt med kalender-ikon
    1.9.4  Ny tekst for Kronekikk (fond og Sport Outlet)
@@ -94,7 +95,7 @@ footer{color:var(--muted);font:500 .8rem var(--mono)}
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>Ingen apper passer søket.</p>
 
-  <footer>Samleside v1.10.1</footer>
+  <footer>Samleside v1.11.0</footer>
 </main>
 
 <script>
@@ -102,7 +103,7 @@ footer{color:var(--muted);font:500 .8rem var(--mono)}
    LEGG TIL NYE APPER HER
    Kopier en blokk { ... }, lim den inn under de andre og endre teksten.
    url:  adressen til appen, f.eks. "/navn.io/" (= repo-navnet)
-   icon: "sol", "fart", "kassett", "mynter", "kamera", "fisesky", "vinyl", "tallerken", "snutt", "globus", "kalender" eller "stjerne"
+   icon: "sol", "fart", "kassett", "mynter", "kamera", "fisesky", "vinyl", "tallerken", "snutt", "globus", "kalender", "regninger" eller "stjerne"
    ============================================================ */
 const APPS = [
   {
@@ -171,6 +172,12 @@ const APPS = [
     text: "Røde dager og skoleferier i ditt fylke, og Feriesmart: hvilke feriedager som gir mest fri. Med tiårsoversikt og fem temaer.",
     url:  "/Fridagsjakt.io/",
     icon: "kalender"
+  },
+  {
+    name: "Utgifter",
+    text: "Oversikt over faste utgifter per måned, med prishistorikk, årlige beløp omregnet til månedlig og hva som blir til overs av inntekten.",
+    url:  "/Utgifter.io/",
+    icon: "regninger"
   },
 ];
 
@@ -253,6 +260,12 @@ const ICONS = {
           <path d="M10 3.5v5M22 3.5v5" stroke-width="2.4"/>
           <path d="M8.5 17.5h3M14.5 17.5h3M8.5 23h3M14.5 23h3" stroke-width="2.2"/>
           <rect x="20" y="19.5" width="4.5" height="4.5" rx=".8" fill="#e0401f" stroke="none"/>
+        </svg>`,
+  regninger: `<svg viewBox="0 0 32 32" fill="none" stroke="#1f4fa3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1.6 6.2l13-3.6 6.4 23.4-2.2.4-1 2.3-2.2.4-1 2.3-2.2.4-1 2.2z" fill="#1f4fa3" stroke="none"/>
+          <path d="M9 1.5h20.5v28.5l-2.6-1.8-2.5 1.8-2.6-1.8-2.5 1.8-2.6-1.8-2.5 1.8-2.6-1.8L9 30z" fill="#f7f8f9" stroke-width="2.2"/>
+          <path d="M13 7.5h12M13 12.5h12M13 17.5h7" stroke-width="2.2"/>
+          <circle cx="24.4" cy="22.6" r="3" fill="#e0401f" stroke="none"/>
         </svg>`,
   stjerne: `<svg viewBox="0 0 32 32"><path d="M16 3l3.2 9.8L29 16l-9.8 3.2L16 29l-3.2-9.8L3 16l9.8-3.2z" fill="#1f4fa3"/></svg>`
 };
