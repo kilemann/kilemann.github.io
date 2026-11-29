@@ -276,3 +276,10 @@ test('Fridagsjakt har eget kort med kalender-ikon, lenker til /Fridagsjakt.io/ o
   assert.ok(l.env.el('grid').innerHTML.includes('href="/Fridagsjakt.io/"'));
   assert.ok(l.env.el('grid').innerHTML.includes('>v1.0.0<'));
 });
+
+/* ---------- 1.10.1: ny tekst for Fridagsjakt ---------- */
+test('Fridagsjakt-kortet nevner Feriesmart, tiårsoversikt og temaer', () => {
+  const l = load({ fetch: makeFetch(ALLE) });
+  const a = l.api.APPS.find(x => x.name === 'Fridagsjakt');
+  assert.match(a.text, /Feriesmart/); assert.match(a.text, /tiårsoversikt/); assert.match(a.text, /temaer/);
+});
