@@ -1,4 +1,4 @@
-# Kilemannens apper v1.12.0
+# Kilemannens apper v1.13.0
 Samleside for appene mine: https://kilemann.github.io/
 
 Hvert kort viser appens versjon. Den hentes fra `package.json` i hver app, så tallet er det som faktisk ligger ute.
@@ -13,6 +13,7 @@ npm test
 Krever Node 22 eller nyere. Ingen avhengigheter. Ved ny versjon: sett `version` i `package.json`, og oppdater kommentaren og bunnteksten i `index.html`.
 
 ## Versjoner
+- 1.13.0 – Gold Digger lagt til.
 - 1.12.0 – Fiskelykke lagt til.
 - 1.11.0 – Utgifter lagt til.
 - 1.10.1 – Ny tekst for Fridagsjakt.
