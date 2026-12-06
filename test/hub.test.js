@@ -7,10 +7,10 @@ const kort = l => (l.env.el('grid').innerHTML.match(/<a class="card"/g) || []).l
 const søk = (l, tekst) => { l.env.el('q').value = tekst; l.env.el('q').dispatch('input'); };
 
 /* ---------- grunnfunksjoner (finnes fra før) ---------- */
-test('Starter med alle fjorten appene som kort, og telleren stemmer', () => {
+test('Starter med alle femten appene som kort, og telleren stemmer', () => {
   const l = load({ fetch: makeFetch({}) });
-  assert.equal(kort(l), 14);
-  assert.equal(l.env.el('count').textContent, '(14)');
+  assert.equal(kort(l), 15);
+  assert.equal(l.env.el('count').textContent, '(15)');
   for (const n of ['Himmelur', 'Størrelsen teller', 'Lommespiller', 'Kronekikk', 'Solblikk', 'Prutt-O-Teket', 'Vinyl Vault', 'Middags panikk™', 'Snuttefanger', 'Stedsnuser', 'Fridagsjakt', 'Utgifter', 'Fiskelykke', 'Gold Digger']) assert.match(l.env.el('grid').innerHTML, new RegExp('<h2>' + n + '</h2>'));
 });
 
@@ -24,7 +24,7 @@ test('Søk: ignorerer store/små bokstaver og aksenter, og søker i navn og teks
   søk(l, 'HIMMEL'); assert.equal(kort(l), 1); assert.equal(l.env.el('count').textContent, '(1)');
   søk(l, 'valutakurser'); assert.equal(kort(l), 1);
   søk(l, 'musikk'); assert.match(l.env.el('grid').innerHTML, /Lommespiller/);
-  søk(l, ''); assert.equal(kort(l), 14);
+  søk(l, ''); assert.equal(kort(l), 15);
 });
 
 test('Søk uten treff viser «ingen apper»-teksten, og skjuler den igjen', () => {
@@ -51,7 +51,7 @@ test('Versjon vises i hvert kort når den er hentet, med tilgjengelig tekst', as
   const l = load({ fetch: makeFetch(ALLE) });
   await run(l.env);
   const h = l.env.el('grid').innerHTML;
-  assert.equal((h.match(/class="ver"/g) || []).length, 14);
+  assert.equal((h.match(/class="ver"/g) || []).length, 15);
   for (const v of ['v1.7.0', 'v1.6.0', 'v1.5.0', 'v0.1.1', 'v2.0.0']) assert.ok(h.includes('>' + v + '<'), v);
   assert.match(h, /aria-label="Versjon 1\.7\.0"/);
 });
@@ -73,13 +73,13 @@ test('Henter package.json fra selve appens adresse (versjonen som faktisk ligger
   const log = [];
   const l = load({ fetch: makeFetch(ALLE, log) });
   await run(l.env);
-  assert.deepEqual(log.map(x => x.url).sort(), ['/Fiskelykke/package.json', '/Fridagsjakt.io/package.json', '/Globetrotter.io/package.json', '/Gold-Digger/package.json', '/Middagspanikk.io/package.json', '/Prutto.io/package.json', '/Runlikehell.io/package.json', '/Snuttefanger.io/package.json', '/Utgifter.io/package.json', '/Vinyl-Vault.io/package.json', '/himmelur.io/package.json', '/kronesjekk.io/package.json', '/solblikk.io/package.json', '/strteller.io/package.json']);
+  assert.deepEqual(log.map(x => x.url).sort(), ['/Fiskelykke/package.json', '/Fridagsjakt.io/package.json', '/Globetrotter.io/package.json', '/Gold-Digger/package.json', '/Media-Vault/package.json', '/Middagspanikk.io/package.json', '/Prutto.io/package.json', '/Runlikehell.io/package.json', '/Snuttefanger.io/package.json', '/Utgifter.io/package.json', '/Vinyl-Vault.io/package.json', '/himmelur.io/package.json', '/kronesjekk.io/package.json', '/solblikk.io/package.json', '/strteller.io/package.json']);
   assert.ok(log.every(x => x.init && x.init.cache === 'no-cache'));
 });
 
 test('Kortene vises med en gang, uten å vente på nettet', () => {
   const l = load({ fetch: () => new Promise(() => {}) });   // svarer aldri
-  assert.equal(kort(l), 14);
+  assert.equal(kort(l), 15);
   assert.ok(!l.env.el('grid').innerHTML.includes('class="ver"'));
 });
 
@@ -88,8 +88,8 @@ test('Feil på én app (404, nettfeil, ødelagt svar, ugyldig versjon) skjuler b
     const l = load({ fetch: makeFetch({ ...ALLE, 'strteller.io': feil }) });
     await run(l.env);
     const h = l.env.el('grid').innerHTML;
-    assert.equal((h.match(/class="ver"/g) || []).length, 13, JSON.stringify(feil));
-    assert.equal(kort(l), 14);
+    assert.equal((h.match(/class="ver"/g) || []).length, 14, JSON.stringify(feil));
+    assert.equal(kort(l), 15);
     assert.ok(!h.includes('<script>'));
   }
 });
@@ -97,7 +97,7 @@ test('Feil på én app (404, nettfeil, ødelagt svar, ugyldig versjon) skjuler b
 test('Uten nett i det hele tatt virker siden som før', async () => {
   const l = load({ fetch: makeFetch({ x: new TypeError('offline') }) });
   await run(l.env);
-  assert.equal(kort(l), 14);
+  assert.equal(kort(l), 15);
   assert.ok(!l.env.el('grid').innerHTML.includes('class="ver"'));
 });
 
@@ -105,8 +105,8 @@ test('Tidsavbrudd: hengende forespørsel avbrytes etter 8 sekunder', async () =>
   let avbrutt = 0;
   const l = load({ fetch: (url, init) => new Promise((_, rej) => init.signal.addEventListener('abort', () => { avbrutt++; rej(Object.assign(new Error('avbrutt'), { name: 'AbortError' })); })) });
   await run(l.env, 7999); assert.equal(avbrutt, 0);
-  await run(l.env, 2); assert.equal(avbrutt, 14);
-  assert.equal(kort(l), 14);
+  await run(l.env, 2); assert.equal(avbrutt, 15);
+  assert.equal(kort(l), 15);
 });
 
 test('Søk etter at versjonene er hentet beholder versjonene i kortene som er igjen', async () => {
@@ -116,7 +116,7 @@ test('Søk etter at versjonene er hentet beholder versjonene i kortene som er ig
   assert.equal(kort(l), 1);
   assert.ok(l.env.el('grid').innerHTML.includes('>v1.7.0<'));
   søk(l, '');
-  assert.equal((l.env.el('grid').innerHTML.match(/class="ver"/g) || []).length, 14);
+  assert.equal((l.env.el('grid').innerHTML.match(/class="ver"/g) || []).length, 15);
 });
 
 test('Versjoner som kommer inn mens du søker, tegnes inn uten å endre søket', async () => {
@@ -326,4 +326,16 @@ test('Gold Digger har eget kort med hakke-ikon, lenker til /Gold-Digger/ og vise
   for (const ord of ['gull', 'BOULDER']) { søk(l, ord); assert.equal(kort(l), 1, ord); }
   assert.ok(l.env.el('grid').innerHTML.includes('href="/Gold-Digger/"'));
   assert.ok(l.env.el('grid').innerHTML.includes('>v0.1.0<'));
+});
+
+/* ---------- 1.14.0: Media Vault ---------- */
+test('Media Vault har eget kort med mappe-ikon, lenker til /Media-Vault/ og viser versjonen', async () => {
+  const l = load({ fetch: makeFetch(ALLE) });
+  const a = l.api.APPS.find(x => x.name === 'Media Vault');
+  assert.ok(a); assert.equal(a.url, '/Media-Vault/'); assert.equal(a.icon, 'mappe');
+  assert.match(l.api.ICONS.mappe, /^<svg viewBox="0 0 32 32"[\s\S]*<\/svg>$/);
+  await run(l.env);
+  for (const ord of ['skjermbilder', 'DUPLIKAT']) { søk(l, ord); assert.equal(kort(l), 1, ord); }
+  assert.ok(l.env.el('grid').innerHTML.includes('href="/Media-Vault/"'));
+  assert.ok(l.env.el('grid').innerHTML.includes('>v0.1.1<'));
 });

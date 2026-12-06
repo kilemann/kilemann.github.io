@@ -44,5 +44,6 @@ const ALLE = {
   'Utgifter.io': { json: { version: '1.2.1' } },
   'Fiskelykke': { json: { version: '0.1.0' } },
   'Gold-Digger': { json: { version: '0.1.0' } },
+  'Media-Vault': { json: { version: '0.1.1' } },
 };
 module.exports = { load, makeFetch, run, flush, plain, ALLE, ROOT, HTML };
