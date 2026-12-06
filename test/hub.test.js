@@ -134,7 +134,7 @@ test('Versjonsvisningen gir ikke feil for ukjent app lagt til senere', async () 
   const l = load({ fetch: makeFetch(ALLE) });
   l.api.APPS.push({ name: 'Ny', text: 'x', url: '/ny.io/', icon: 'stjerne' });
   await l.api.loadVersions(); l.api.render();
-  assert.equal(kort(l), 15);
+  assert.equal(kort(l), 16);
 });
 
 /* ---------- 1.4.0: Solblikk ---------- */
