@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Kilemannens apper v1.14.2
+/* Kilemannens apper v1.15.0
+   1.15.0  Lommespiller (nettapp) byttet ut med Lommespilleren (Android-app)
    1.14.2  Ny tekst for Media Vault (filer, dokumenter og lyd)
    1.14.1  Rettet en test som telte apper (ingen endring på sida)
    1.14.0  La til Media Vault med mappe-ikon (mappe med bilde)
@@ -100,7 +101,7 @@ footer{color:var(--muted);font:500 .8rem var(--mono)}
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>Ingen apper passer søket.</p>
 
-  <footer>Samleside v1.14.2</footer>
+  <footer>Samleside v1.15.0</footer>
 </main>
 
 <script>
@@ -124,10 +125,9 @@ const APPS = [
     icon: "fart"
   },
   {
-    name: "Lommespiller",
-    text: "Musikken din i lomma. Shuffle fra en mappe, styres med headset, ingen reklame og ingen nett.",
-    url:  "/Runlikehell.io/app/",          // rett til spilleren, så den kan installeres som app derfra
-    pkg:  "/Runlikehell.io/",              // package.json (versjonen) ligger i rotmappa
+    name: "Lommespilleren",
+    text: "Musikken din i lomma, som Android-app. Shuffle fra en mappe, styres med headset, spiller videre med låst skjerm. Ingen reklame og ingen nett.",
+    url:  "/Lommespilleren/",              // nedlastingsside for APK (erstatter nettappen Lommespiller)
     icon: "kassett"
   },
   {

@@ -32,7 +32,7 @@ const plain = x => JSON.parse(JSON.stringify(x));
 const ALLE = {
   'himmelur.io': { json: { version: '1.7.0' } },
   'strteller.io': { json: { version: '1.6.0' } },
-  'Runlikehell.io': { json: { version: '1.5.0' } },
+  'Lommespilleren': { json: { version: '0.1.0' } },
   'kronesjekk.io': { json: { version: '1.5.0' } },
   'solblikk.io': { json: { version: '0.1.1' } },
   'Prutto.io': { json: { version: '2.0.0' } },

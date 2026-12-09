@@ -11,7 +11,7 @@ test('Starter med alle femten appene som kort, og telleren stemmer', () => {
   const l = load({ fetch: makeFetch({}) });
   assert.equal(kort(l), 15);
   assert.equal(l.env.el('count').textContent, '(15)');
-  for (const n of ['Himmelur', 'Størrelsen teller', 'Lommespiller', 'Kronekikk', 'Solblikk', 'Prutt-O-Teket', 'Vinyl Vault', 'Middags panikk™', 'Snuttefanger', 'Stedsnuser', 'Fridagsjakt', 'Utgifter', 'Fiskelykke', 'Gold Digger']) assert.match(l.env.el('grid').innerHTML, new RegExp('<h2>' + n + '</h2>'));
+  for (const n of ['Himmelur', 'Størrelsen teller', 'Lommespilleren', 'Kronekikk', 'Solblikk', 'Prutt-O-Teket', 'Vinyl Vault', 'Middags panikk™', 'Snuttefanger', 'Stedsnuser', 'Fridagsjakt', 'Utgifter', 'Fiskelykke', 'Gold Digger']) assert.match(l.env.el('grid').innerHTML, new RegExp('<h2>' + n + '</h2>'));
 });
 
 test('Hvert kort lenker relativt til appen, så det følger med hvis brukernavnet endres', () => {
@@ -62,7 +62,7 @@ test('Versjonen hører til riktig app', async () => {
   const deler = l.env.el('grid').innerHTML.split('<a class="card"').slice(1);
   const v = n => deler.find(d => d.includes(`<h2>${n}</h2>`)).match(/class="ver"[^>]*>(v[\d.]+)</)[1];
   assert.equal(v('Himmelur'), 'v1.7.0'); assert.equal(v('Størrelsen teller'), 'v1.6.0');
-  assert.equal(v('Lommespiller'), 'v1.5.0'); assert.equal(v('Kronekikk'), 'v1.5.0');
+  assert.equal(v('Lommespilleren'), 'v0.1.0'); assert.equal(v('Kronekikk'), 'v1.5.0');
   assert.equal(v('Solblikk'), 'v0.1.1');
   assert.equal(v('Prutt-O-Teket'), 'v2.0.0');
   assert.equal(v('Vinyl Vault'), 'v1.0.0');
@@ -73,7 +73,7 @@ test('Henter package.json fra selve appens adresse (versjonen som faktisk ligger
   const log = [];
   const l = load({ fetch: makeFetch(ALLE, log) });
   await run(l.env);
-  assert.deepEqual(log.map(x => x.url).sort(), ['/Fiskelykke/package.json', '/Fridagsjakt.io/package.json', '/Globetrotter.io/package.json', '/Gold-Digger/package.json', '/Media-Vault/package.json', '/Middagspanikk.io/package.json', '/Prutto.io/package.json', '/Runlikehell.io/package.json', '/Snuttefanger.io/package.json', '/Utgifter.io/package.json', '/Vinyl-Vault.io/package.json', '/himmelur.io/package.json', '/kronesjekk.io/package.json', '/solblikk.io/package.json', '/strteller.io/package.json']);
+  assert.deepEqual(log.map(x => x.url).sort(), ['/Fiskelykke/package.json', '/Fridagsjakt.io/package.json', '/Globetrotter.io/package.json', '/Gold-Digger/package.json', '/Lommespilleren/package.json', '/Media-Vault/package.json', '/Middagspanikk.io/package.json', '/Prutto.io/package.json', '/Snuttefanger.io/package.json', '/Utgifter.io/package.json', '/Vinyl-Vault.io/package.json', '/himmelur.io/package.json', '/kronesjekk.io/package.json', '/solblikk.io/package.json', '/strteller.io/package.json']);
   assert.ok(log.every(x => x.init && x.init.cache === 'no-cache'));
 });
 
@@ -257,11 +257,11 @@ test('Stedsnuser-kortet viser versjonen fra appen', async () => {
   assert.ok(l.env.el('grid').innerHTML.includes('>v2.0.0<'));
 });
 
-test('Lommespiller-kortet går rett til spilleren, og viser likevel versjonen fra rotmappa (1.9.3)', async () => {
+test('Lommespiller (nettapp) er byttet ut med Lommespilleren (Android-app) (1.15.0)', () => {
   const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /url:\s+"\/Runlikehell\.io\/app\/"/);
-  assert.match(html, /pkg:\s+"\/Runlikehell\.io\/"/);
-  assert.match(html, /fetch\(\(app\.pkg \|\| app\.url\) \+ "package\.json"/);
+  assert.match(html, /name:\s+"Lommespilleren"/);
+  assert.match(html, /url:\s+"\/Lommespilleren\/"/);
+  assert.doesNotMatch(html, /Runlikehell\.io/);
 });
 
 /* ---------- 1.10.0: Fridagsjakt ---------- */
