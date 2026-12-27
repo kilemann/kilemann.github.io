@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Kilemannens apper v1.15.0
+/* Kilemannens apper v1.16.0
+   1.16.0  La til ToppSanker med fjelltopp-ikon
    1.15.0  Lommespiller (nettapp) byttet ut med Lommespilleren (Android-app)
    1.14.2  Ny tekst for Media Vault (filer, dokumenter og lyd)
    1.14.1  Rettet en test som telte apper (ingen endring på sida)
@@ -101,7 +102,7 @@ footer{color:var(--muted);font:500 .8rem var(--mono)}
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>Ingen apper passer søket.</p>
 
-  <footer>Samleside v1.15.0</footer>
+  <footer>Samleside v1.16.0</footer>
 </main>
 
 <script>
@@ -109,7 +110,7 @@ footer{color:var(--muted);font:500 .8rem var(--mono)}
    LEGG TIL NYE APPER HER
    Kopier en blokk { ... }, lim den inn under de andre og endre teksten.
    url:  adressen til appen, f.eks. "/navn.io/" (= repo-navnet)
-   icon: "sol", "fart", "kassett", "mynter", "kamera", "fisesky", "vinyl", "tallerken", "snutt", "globus", "kalender", "regninger", "fisk", "hakke", "mappe" eller "stjerne"
+   icon: "sol", "fart", "kassett", "mynter", "kamera", "fisesky", "vinyl", "tallerken", "snutt", "globus", "kalender", "regninger", "fisk", "hakke", "mappe", "topp" eller "stjerne"
    ============================================================ */
 const APPS = [
   {
@@ -201,6 +202,12 @@ const APPS = [
     text: "Alle bilder, videoer og filer på telefonen samlet: kamera, skjermbilder, dokumenter, lyd og arkiver – åpnes rett i appen. Med duplikatsøk og rydding. Android-app.",
     url:  "/Media-Vault/",
     icon: "mappe"
+  },
+  {
+    name: "ToppSanker",
+    text: "Loggfør turene til topper og utsiktspunkter i Agder. Finner toppen med GPS, virker uten dekning og bygger varde der du har vært.",
+    url:  "/ToppSanker/",
+    icon: "topp"
   },
 ];
 
@@ -305,6 +312,12 @@ const ICONS = {
           <rect x="8" y="12.5" width="16" height="11.5" rx="1.2" fill="#f7f8f9"/>
           <path d="M9.5 22.5l4.2-5.2 3 3.3 2.2-2.2 3.6 4.1z" fill="#1f4fa3"/>
           <circle cx="19.8" cy="15.8" r="1.6" fill="#e0401f"/>
+        </svg>`,
+  topp: `<svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1.5 28L13 9.5l5.2 8 3-3.8L30.5 28z" fill="#1f4fa3"/>
+          <path d="M13 9.5L8.6 16.6l2.6 1.9 1.9-2.2 2.4 1.9 1.6-2.4z" fill="#f7f8f9"/>
+          <path d="M13 9.5V2.5" stroke="#1f4fa3" stroke-width="1.8"/>
+          <path d="M13 2.2l7 2.3-7 2.4z" fill="#e0401f"/>
         </svg>`,
   stjerne: `<svg viewBox="0 0 32 32"><path d="M16 3l3.2 9.8L29 16l-9.8 3.2L16 29l-3.2-9.8L3 16l9.8-3.2z" fill="#1f4fa3"/></svg>`
 };
