@@ -45,6 +45,7 @@ const ALLE = {
   'Fiskelykke': { json: { version: '0.1.0' } },
   'Gold-Digger': { json: { version: '0.1.0' } },
   'Media-Vault': { json: { version: '0.1.1' } },
+  'Solsystemet': { json: { version: '0.1.0' } },
   'ToppSanker': { json: { version: '1.0.0' } },
 };
 module.exports = { load, makeFetch, run, flush, plain, ALLE, ROOT, HTML };

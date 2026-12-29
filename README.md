@@ -1,4 +1,4 @@
-# Kilemannens apper v1.16.1
+# Kilemannens apper v1.17.0
 Samleside for appene mine: https://kilemann.github.io/
 
 Hvert kort viser appens versjon. Den hentes fra `package.json` i hver app, så tallet er det som faktisk ligger ute.
@@ -13,6 +13,7 @@ npm test
 Krever Node 22 eller nyere. Ingen avhengigheter. Ved ny versjon: sett `version` i `package.json`, og oppdater kommentaren og bunnteksten i `index.html`.
 
 ## Versjoner
+- 1.17.0 – Solsystemet lagt til.
 - 1.16.1 – Oppdatert tekst for ToppSanker.
 - 1.16.0 – ToppSanker lagt til.
 - 1.15.0 – Lommespiller (nettapp, repo Runlikehell.io) er byttet ut med Lommespilleren (Android-app, repo Lommespilleren). Kortet går til nedlastingssida. Den gamle nettappen ligger fortsatt i sitt repo.
